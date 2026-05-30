@@ -1,0 +1,12 @@
+<div class="flex items-center justify-between py-3 border-b border-gray-100">
+  <!-- Nombre de la configuración -->
+  <span class="text-gray-700 font-medium">
+    {{ label }}
+  </span>
+
+  <!-- Componente de Angular Material -->
+  <mat-slide-toggle
+    [checked]="checked"
+    (change)="onToggle($event.checked)">
+  </mat-slide-toggle>
+</div>

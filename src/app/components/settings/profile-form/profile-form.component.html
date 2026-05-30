@@ -1,0 +1,22 @@
+<form class="flex flex-col gap-4 mt-4">
+  <!-- Campo para nombre -->
+  <mat-form-field appearance="outline" class="w-full">
+    <mat-label>Nombre</mat-label>
+    <input matInput [(ngModel)]="name" name="name">
+  </mat-form-field>
+
+  <!-- Campo para correo -->
+  <mat-form-field appearance="outline" class="w-full">
+    <mat-label>Correo electrónico</mat-label>
+    <input matInput [(ngModel)]="email" name="email">
+  </mat-form-field>
+
+  <!-- Botón de guardar -->
+  <button
+    mat-raised-button
+    color="primary"
+    type="button"
+    (click)="save()">
+    Guardar cambios
+  </button>
+</form>

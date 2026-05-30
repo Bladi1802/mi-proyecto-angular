@@ -1,0 +1,53 @@
+<section class="min-h-screen bg-gray-100 p-8">
+  <!-- Encabezado de la página -->
+  <div class="mb-8">
+    <h1 class="text-4xl font-bold text-gray-800">
+      Settings
+    </h1>
+    <p class="text-gray-600 mt-2">
+      Configura tus preferencias dentro de Library Backlog.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    
+    <!-- Tarjeta de perfil -->
+    <app-setting-card
+      title="Perfil de usuario"
+      description="Actualiza tu información personal.">
+
+      <app-profile-form
+        (saveProfile)="saveProfile($event)">
+      </app-profile-form>
+
+    </app-setting-card>
+
+    <!-- Tarjeta de preferencias -->
+    <app-setting-card
+      title="Preferencias"
+      description="Activa o desactiva opciones generales de la aplicación.">
+
+      <div class="mt-4">
+        <app-setting-toggle
+          label="Notificaciones"
+          [checked]="notificationsEnabled"
+          (changed)="updateSetting('Notificaciones', $event)">
+        </app-setting-toggle>
+
+        <app-setting-toggle
+          label="Modo oscuro"
+          [checked]="darkModeEnabled"
+          (changed)="updateSetting('Modo oscuro', $event)">
+        </app-setting-toggle>
+
+        <app-setting-toggle
+          label="Guardado automático"
+          [checked]="autoSaveEnabled"
+          (changed)="updateSetting('Guardado automático', $event)">
+        </app-setting-toggle>
+      </div>
+
+    </app-setting-card>
+
+  </div>
+</section>
